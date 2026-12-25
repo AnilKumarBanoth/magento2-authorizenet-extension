@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Anilkumar Authorize.Net Payment Gateway Extension
+ *
+ * @category    Anilkumar
+ * @package     Anilkumar_Authorizenet
+ * @author      Anil Kumar
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Payment Method Adapter Facade -->
+    <virtualType name="AnilkumarAuthorizenetFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code" xsi:type="string">anilkumar_authorizenet</argument>
+            <argument name="formBlockType" xsi:type="string">Magento\Payment\Block\Form\Cc</argument>
+            <argument name="infoBlockType" xsi:type="string">Magento\Payment\Block\Info\Cc</argument>
+            <argument name="valueHandlerPool" xsi:type="object">AnilkumarAuthorizenetValueHandlerPool</argument>
+            <argument name="commandPool" xsi:type="object">AnilkumarAuthorizenetCommandPool</argument>
+            <argument name="validatorPool" xsi:type="object">AnilkumarAuthorizenetValidatorPool</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Value Handler Pool -->
+    <virtualType name="AnilkumarAuthorizenetValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">AnilkumarAuthorizenetConfigValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Value Handler -->
+    <virtualType name="AnilkumarAuthorizenetConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Anilkumar\Authorizenet\Gateway\Config\Config</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Command Pool -->
+    <virtualType name="AnilkumarAuthorizenetCommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="authorize" xsi:type="string">Anilkumar\Authorizenet\Gateway\Command\AuthorizeCommand</item>
+                <item name="capture" xsi:type="string">Anilkumar\Authorizenet\Gateway\Command\CaptureCommand</item>
+                <item name="void" xsi:type="string">Anilkumar\Authorizenet\Gateway\Command\VoidCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Validator Pool -->
+    <virtualType name="AnilkumarAuthorizenetValidatorPool" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="global" xsi:type="string">Anilkumar\Authorizenet\Gateway\Validator\ResponseValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Inject Config Provider into Checkout -->
+    <type name="Magento\Checkout\Model\CompositeConfigProvider">
+        <arguments>
+            <argument name="configProviders" xsi:type="array">
+                <item name="anilkumar_authorizenet_config_provider" xsi:type="object">Anilkumar\Authorizenet\Model\Ui\ConfigProvider</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
